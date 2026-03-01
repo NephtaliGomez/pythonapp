@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neuranai — AI That Understands</title>
+  <meta name="description" content="Neuranai delivers enterprise-grade AI products: LLM APIs, computer vision, predictive analytics, and intelligent automation built on ethical foundations." />
+  <meta property="og:title" content="Neuranai — AI That Understands" />
+  <meta property="og:description" content="Enterprise-grade AI products: language models, computer vision, predictive analytics, and intelligent automation." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232563eb'/><path d='M8 22L14 10l6 8 4-5' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>" />
+
+  <style>
+    /* Neuranai-specific hero visual */
+    .nai-badge-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(37,99,235,0.2);
+      animation: ringPulse 4s ease infinite;
+    }
+    .nai-badge-ring:nth-child(1) { width:240px; height:240px; animation-delay:0s; }
+    .nai-badge-ring:nth-child(2) { width:360px; height:360px; animation-delay:0.8s; }
+    .nai-badge-ring:nth-child(3) { width:480px; height:480px; animation-delay:1.6s; }
+    @keyframes ringPulse {
+      0%,100% { opacity:0.6; transform:scale(1); }
+      50%      { opacity:0.15; transform:scale(1.04); }
+    }
+    .nai-hero-visual {
+      position:relative; display:flex; align-items:center; justify-content:center;
+      pointer-events:none; height:0; margin-top: -30px;
+    }
+    /* Terminal code block */
+    .code-block {
+      background: rgba(0,0,0,0.45);
+      border: 1px solid rgba(37,99,235,0.25);
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+      font-size: 0.82rem;
+      line-height: 1.8;
+      text-align: left;
+      max-width: 520px;
+      margin: 3rem auto 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .code-block::before {
+      content: '';
+      position: absolute; top:0; left:0; right:0; height:2px;
+      background: linear-gradient(90deg, #2563eb, #06b6d4);
+    }
+    .code-dot { display:inline-block; width:8px;height:8px;border-radius:50%; margin-right:5px; }
+    .code-header { display:flex; align-items:center; gap:4px; margin-bottom:1rem; opacity:0.5; }
+    .code-key   { color: #7dd3fc; }
+    .code-str   { color: #6ee7b7; }
+    .code-num   { color: #fcd34d; }
+    .code-op    { color: rgba(255,255,255,0.4); }
+    .code-comment { color: rgba(255,255,255,0.25); }
+    .cursor {
+      display:inline-block; width:2px; height:1em; background:#06b6d4;
+      vertical-align:text-bottom; animation:blink 1.2s step-end infinite;
+    }
+    @keyframes blink { 50%{opacity:0;} }
+  </style>
+</head>
+<body class="neuranai">
+
+<canvas id="neural-canvas"></canvas>
+
+<!-- ── NAVBAR ──────────────────────────────────────────────── -->
+<nav class="navbar">
+  <a href="neuranai.html" class="nav-logo">
+    <svg class="nav-logo-mark" viewBox="0 0 36 36" fill="none">
+      <rect width="36" height="36" rx="8" fill="url(#nai-logo-g)"/>
+      <path d="M9 25L15 11l7 10 5-7" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <defs>
+        <linearGradient id="nai-logo-g" x1="0" y1="0" x2="36" y2="36">
+          <stop stop-color="#2563eb"/>
+          <stop offset="1" stop-color="#06b6d4"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <span class="nav-logo-text" style="background:linear-gradient(135deg,#93c5fd,#06b6d4);-webkit-background-clip:text;background-clip:text;">Neuranai</span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="index.html" class="nav-ecosystem">
+      <span class="dot" style="background:#7c3aed"></span> Neuranima
+    </a></li>
+    <li><a href="neuranio.html" class="nav-ecosystem">
+      <span class="dot" style="background:#10b981"></span> Neuranio
+    </a></li>
+    <li><a href="#cta" class="nav-cta">Get API Access</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ──────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="nai-hero-visual" aria-hidden="true">
+    <div class="nai-badge-ring"></div>
+    <div class="nai-badge-ring"></div>
+    <div class="nai-badge-ring"></div>
+  </div>
+
+  <div class="hero-badge">
+    <span class="pulse" style="background:#06b6d4"></span>
+    A Neuranima Company · AI Products
+  </div>
+
+  <h1 class="hero-title">
+    AI That<br />
+    <span class="gradient-text">Understands</span>
+  </h1>
+
+  <p class="hero-subtitle">
+    Enterprise-grade AI products for the modern organization. Language models,
+    vision APIs, predictive engines — delivered with the transparency and
+    ethics your business demands.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#products" class="btn-primary">
+      Explore Products
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a href="#" class="btn-secondary">View API Docs</a>
+  </div>
+
+  <!-- Live API Preview -->
+  <div class="code-block" data-reveal>
+    <div class="code-header">
+      <div class="code-dot" style="background:#ff5f57"></div>
+      <div class="code-dot" style="background:#febc2e"></div>
+      <div class="code-dot" style="background:#28c840"></div>
+      <span style="color:rgba(255,255,255,0.3);font-size:0.75rem;margin-left:8px;">neuranai · quick start</span>
+    </div>
+    <span class="code-key">import</span> <span class="code-str">Neuranai</span> <span class="code-op">from</span> <span class="code-str">'@neuranai/sdk'</span><br/><br/>
+    <span class="code-key">const</span> nai <span class="code-op">=</span> <span class="code-key">new</span> <span class="code-str">Neuranai</span><span class="code-op">({</span><br/>
+    &nbsp;&nbsp;apiKey<span class="code-op">:</span> <span class="code-str">'nai_xxxxxxxxxxxxxxxx'</span><span class="code-op">,</span><br/>
+    &nbsp;&nbsp;model<span class="code-op">:</span> <span class="code-str">'neura-pro-v2'</span><br/>
+    <span class="code-op">})</span><br/><br/>
+    <span class="code-key">const</span> result <span class="code-op">=</span> <span class="code-key">await</span> nai<span class="code-op">.</span><span class="code-str">analyze</span><span class="code-op">({</span><br/>
+    &nbsp;&nbsp;input<span class="code-op">:</span> <span class="code-str">"Your text or image"</span><span class="code-op">,</span><br/>
+    &nbsp;&nbsp;task<span class="code-op">:</span> <span class="code-str">"understand"</span><br/>
+    <span class="code-op">})</span> <span class="code-comment">// ✓ 97ms · confidence: 99.2%</span><span class="cursor"></span>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-mouse"></div>
+  </div>
+</section>
+
+<!-- ── STATS ──────────────────────────────────────────────────── -->
+<div class="stats">
+  <div class="stats-inner">
+    <div>
+      <div class="stat-number" data-target="99.4" data-suffix="%">0</div>
+      <div class="stat-label">Model Accuracy</div>
+    </div>
+    <div>
+      <div class="stat-number" data-target="87" data-suffix="ms avg">0</div>
+      <div class="stat-label">API Latency</div>
+    </div>
+    <div>
+      <div class="stat-number" data-target="5" data-suffix=" Modalities">0</div>
+      <div class="stat-label">Supported</div>
+    </div>
+    <div>
+      <div class="stat-number" data-target="100" data-suffix="% Explainable">0</div>
+      <div class="stat-label">AI Decisions</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PRODUCTS ────────────────────────────────────────────────── -->
+<section class="ecosystem" id="products">
+  <div class="ecosystem-header" data-reveal>
+    <div class="section-label">Product Suite</div>
+    <h2 class="section-title">Every dimension<br />of intelligence.</h2>
+    <p class="section-desc">
+      A unified suite of AI APIs designed to be composed, not siloed.
+      Pick what you need — or run the full stack.
+    </p>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card" data-reveal data-delay="0">
+      <div class="feature-icon">🗣️</div>
+      <h3>Language Intelligence</h3>
+      <p>State-of-the-art LLMs fine-tuned for enterprise: summarization, classification, entity extraction, translation, and generative content — with full audit logs.</p>
+    </div>
+    <div class="feature-card" data-reveal data-delay="60">
+      <div class="feature-icon">👁️</div>
+      <h3>Computer Vision</h3>
+      <p>Real-time object detection, scene understanding, OCR, facial analysis, and custom classification models trained on your domain data — deployed in minutes.</p>
+    </div>
+    <div class="feature-card" data-reveal data-delay="120">
+      <div class="feature-icon">📈</div>
+      <h3>Predictive Analytics</h3>
+      <p>Time-series forecasting, anomaly detection, demand prediction, and risk scoring — all explainable outputs that your analysts can actually act on.</p>
+    </div>
+    <div class="feature-card" data-reveal data-delay="180">
+      <div class="feature-icon">🤖</div>
+      <h3>Intelligent Automation</h3>
+      <p>Workflow orchestration powered by AI decisions. Route, classify, escalate, and respond — without writing a thousand conditional rules.</p>
+    </div>
+    <div class="feature-card" data-reveal data-delay="240">
+      <div class="feature-icon">🎙️</div>
+      <h3>Speech &amp; Audio</h3>
+      <p>Transcription, speaker diarization, sentiment analysis from voice, and text-to-speech with fine-grained control over tone, pace, and prosody.</p>
+    </div>
+    <div class="feature-card" data-reveal data-delay="300">
+      <div class="feature-icon">🔐</div>
+      <h3>Compliance AI</h3>
+      <p>PII detection, content moderation, bias auditing, and regulatory compliance checks — baked into every inference call, not bolted on afterward.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ───────────────────────────────────────────── -->
+<section class="how-it-works" id="how">
+  <div style="text-align:center;margin-bottom:1rem" data-reveal>
+    <div class="section-label" style="justify-content:center">How It Works</div>
+    <h2 class="section-title">From API key<br />to production in minutes.</h2>
+  </div>
+
+  <div class="steps">
+    <div class="step" data-reveal data-delay="0">
+      <div class="step-number">01</div>
+      <h3>Get your API Key</h3>
+      <p>Sign up, verify your organization, and receive your key instantly. Rate limits scale automatically with your usage tier.</p>
+    </div>
+    <div class="step" data-reveal data-delay="100">
+      <div class="step-number">02</div>
+      <h3>Pick your model</h3>
+      <p>Choose from our task-specific models or bring your own data for fine-tuning. Our SDK handles everything else.</p>
+    </div>
+    <div class="step" data-reveal data-delay="200">
+      <div class="step-number">03</div>
+      <h3>Integrate in minutes</h3>
+      <p>REST API, Python, Node, and Go SDKs are ready to go. Webhooks for async jobs and a dashboard for observability.</p>
+    </div>
+    <div class="step" data-reveal data-delay="300">
+      <div class="step-number">04</div>
+      <h3>Monitor &amp; audit</h3>
+      <p>Full inference logs, confidence scores, bias reports, and cost analytics — visible in our dashboard or piped to your stack.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ────────────────────────────────────────────────────── -->
+<section class="cta-section" id="cta">
+  <div class="cta-glow"></div>
+  <div class="cta-inner">
+    <div class="section-label">Developer Access</div>
+    <h2 class="cta-title">
+      Start building with<br />
+      <span class="gradient-text">Neuranai today.</span>
+    </h2>
+    <p class="cta-desc">
+      500 free API calls per month, no credit card required. Upgrade when
+      you're ready to scale. Enterprise plans with SLAs available.
+    </p>
+    <div class="hero-actions" style="justify-content:center">
+      <a href="#" class="btn-primary">
+        Get Free API Key
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2 7.5h11M9 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a href="#" class="btn-secondary">Read the Docs</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="neuranai.html" class="nav-logo" style="text-decoration:none">
+          <svg width="30" height="30" viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="8" fill="url(#nai-foot-g)"/>
+            <path d="M9 25L15 11l7 10 5-7" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="nai-foot-g" x1="0" y1="0" x2="36" y2="36">
+                <stop stop-color="#2563eb"/>
+                <stop offset="1" stop-color="#06b6d4"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="nav-logo-text" style="background:linear-gradient(135deg,#93c5fd,#06b6d4);-webkit-background-clip:text;background-clip:text;">Neuranai</span>
+        </a>
+        <p>Enterprise AI products built on transparency. A proud member of the Neuranima ecosystem.</p>
+      </div>
+
+      <div class="footer-col">
+        <h5>Products</h5>
+        <ul>
+          <li><a href="#">Language API</a></li>
+          <li><a href="#">Vision API</a></li>
+          <li><a href="#">Prediction API</a></li>
+          <li><a href="#">Automation</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Developers</h5>
+        <ul>
+          <li><a href="#">Documentation</a></li>
+          <li><a href="#">API Reference</a></li>
+          <li><a href="#">SDKs</a></li>
+          <li><a href="#">Status</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Ecosystem</h5>
+        <ul>
+          <li><a href="index.html">Neuranima</a></li>
+          <li><a href="neuranio.html">Neuranio</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2024 Neuranai · A Neuranima Company. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="index.html">Neuranima</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="neural.js"></script>
+</body>
+</html>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neuranima — Intelligence with Soul</title>
+  <meta name="description" content="Neuranima is the parent company pioneering human-centered AI. Discover Neuranai and Neuranio — our ecosystem of intelligent solutions built on ethical foundations." />
+  <meta property="og:title" content="Neuranima — Intelligence with Soul" />
+  <meta property="og:description" content="Pioneering human-centered AI through our ecosystem of Neuranai and Neuranio." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Inline SVG favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%237c3aed'/><circle cx='16' cy='10' r='3' fill='white'/><circle cx='9' cy='20' r='3' fill='white'/><circle cx='23' cy='20' r='3' fill='white'/><line x1='16' y1='10' x2='9' y2='20' stroke='white' stroke-width='1.5'/><line x1='16' y1='10' x2='23' y2='20' stroke='white' stroke-width='1.5'/><line x1='9' y1='20' x2='23' y2='20' stroke='white' stroke-width='1.5'/></svg>" />
+</head>
+<body>
+
+<!-- Neural background canvas -->
+<canvas id="neural-canvas"></canvas>
+
+<!-- ── NAVBAR ──────────────────────────────────────────────── -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">
+    <svg class="nav-logo-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="18" cy="18" r="17" fill="url(#logo-grad)" />
+      <circle cx="18" cy="11" r="3.5" fill="white" fill-opacity="0.9"/>
+      <circle cx="10" cy="23" r="3.5" fill="white" fill-opacity="0.9"/>
+      <circle cx="26" cy="23" r="3.5" fill="white" fill-opacity="0.9"/>
+      <line x1="18" y1="11" x2="10" y2="23" stroke="white" stroke-opacity="0.6" stroke-width="1.5"/>
+      <line x1="18" y1="11" x2="26" y2="23" stroke="white" stroke-opacity="0.6" stroke-width="1.5"/>
+      <line x1="10" y1="23" x2="26" y2="23" stroke="white" stroke-opacity="0.6" stroke-width="1.5"/>
+      <defs>
+        <linearGradient id="logo-grad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#7c3aed"/>
+          <stop offset="1" stop-color="#5b21b6"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <span class="nav-logo-text">Neuranima</span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#ecosystem">Ecosystem</a></li>
+    <li><a href="#vision">Vision</a></li>
+    <li><a href="neuranai.html" class="nav-ecosystem">
+      <span class="dot" style="background:#06b6d4"></span> Neuranai
+    </a></li>
+    <li><a href="neuranio.html" class="nav-ecosystem">
+      <span class="dot" style="background:#10b981"></span> Neuranio
+    </a></li>
+    <li><a href="#contact" class="nav-cta">Get Early Access</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ──────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-badge">
+    <span class="pulse"></span>
+    Parent Company · Est. 2024
+  </div>
+
+  <h1 class="hero-title">
+    Intelligence<br />
+    with <span class="gradient-text">Soul</span>
+  </h1>
+
+  <p class="hero-subtitle">
+    Neuranima is the holding company behind a new generation of AI — human-centered,
+    ethically grounded, and built to amplify human potential rather than replace it.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#ecosystem" class="btn-primary">
+      Explore the Ecosystem
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a href="#vision" class="btn-secondary">
+      Our Mission
+    </a>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-mouse"></div>
+  </div>
+</section>
+
+<!-- ── STATS ──────────────────────────────────────────────────── -->
+<div class="stats">
+  <div class="stats-inner">
+    <div>
+      <div class="stat-number" data-target="2" data-suffix=" Brands">0</div>
+      <div class="stat-label">Child Companies</div>
+    </div>
+    <div>
+      <div class="stat-number" data-target="12" data-suffix="+ Products">0</div>
+      <div class="stat-label">AI Products</div>
+    </div>
+    <div>
+      <div class="stat-number" data-target="98.7" data-suffix="% Uptime">0</div>
+      <div class="stat-label">Platform Reliability</div>
+    </div>
+    <div>
+      <div class="stat-number" data-target="50" data-suffix="K+ Users">0</div>
+      <div class="stat-label">Early Access Members</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── ECOSYSTEM ─────────────────────────────────────────────── -->
+<section class="ecosystem" id="ecosystem">
+  <div class="ecosystem-header" data-reveal>
+    <div class="section-label">The Ecosystem</div>
+    <h2 class="section-title">Three Brands.<br />One Vision.</h2>
+    <p class="section-desc">
+      Every company in the Neuranima family is purpose-built —
+      tackling a distinct dimension of the intelligence revolution.
+    </p>
+  </div>
+
+  <div class="ecosystem-grid">
+
+    <!-- Neuranima Card (parent) -->
+    <a class="brand-card nima" href="index.html" data-reveal data-delay="0">
+      <div class="card-icon">🧠</div>
+      <span class="card-tag">Parent Company</span>
+      <h3 class="card-title">Neuranima</h3>
+      <p class="card-domain">neuranima.com</p>
+      <p class="card-desc">
+        The holding entity and strategic hub of the ecosystem. We set the
+        ethical standards, govern shared infrastructure, and nurture
+        each brand towards excellence.
+      </p>
+      <div class="card-features">
+        <span class="card-feature">Ethics &amp; Governance Board</span>
+        <span class="card-feature">Shared AI Infrastructure</span>
+        <span class="card-feature">Research &amp; Development</span>
+        <span class="card-feature">Investor Relations</span>
+      </div>
+      <span class="card-link">
+        You are here
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7h9M8 3.5l3.5 3.5L8 10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </a>
+
+    <!-- Neuranai Card -->
+    <a class="brand-card nai" href="neuranai.html" data-reveal data-delay="100">
+      <div class="card-icon">⚡</div>
+      <span class="card-tag">AI Products</span>
+      <h3 class="card-title">Neuranai</h3>
+      <p class="card-domain">neuranai.com</p>
+      <p class="card-desc">
+        Our AI products division — delivering machine learning models,
+        intelligent automation, and cognitive APIs that power real-world
+        decisions at enterprise scale.
+      </p>
+      <div class="card-features">
+        <span class="card-feature">Large Language Model APIs</span>
+        <span class="card-feature">Computer Vision Suite</span>
+        <span class="card-feature">Predictive Analytics</span>
+        <span class="card-feature">Enterprise AI Integration</span>
+      </div>
+      <span class="card-link">
+        Visit Neuranai
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7h9M8 3.5l3.5 3.5L8 10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </a>
+
+    <!-- Neuranio Card -->
+    <a class="brand-card nio" href="neuranio.html" data-reveal data-delay="200">
+      <div class="card-icon">🌀</div>
+      <span class="card-tag">Creative Platform</span>
+      <h3 class="card-title">Neuranio</h3>
+      <p class="card-domain">neuranio.com</p>
+      <p class="card-desc">
+        Where intelligence meets creativity. Neuranio is our developer
+        and creator platform — real-time AI experiences, generative
+        media tools, and the API layer for builders.
+      </p>
+      <div class="card-features">
+        <span class="card-feature">Generative AI Studio</span>
+        <span class="card-feature">Real-time Intelligence APIs</span>
+        <span class="card-feature">No-code AI Builder</span>
+        <span class="card-feature">Developer Marketplace</span>
+      </div>
+      <span class="card-link">
+        Visit Neuranio
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7h9M8 3.5l3.5 3.5L8 10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </a>
+
+  </div>
+</section>
+
+<!-- ── VISION / PILLARS ───────────────────────────────────────── -->
+<section class="pillars" id="vision">
+  <div class="pillars-layout">
+    <div class="pillars-left">
+      <div class="section-label">Our Foundation</div>
+      <h2 class="section-title">Built on three<br />core beliefs</h2>
+      <p class="section-desc">
+        Every decision at Neuranima traces back to a set of guiding
+        principles that we hold above growth, profit, or convenience.
+      </p>
+
+      <div class="pillar-list">
+        <div class="pillar-item" data-reveal data-delay="0">
+          <div class="pillar-icon">🔍</div>
+          <div class="pillar-content">
+            <h4>Radical Transparency</h4>
+            <p>Our models explain their reasoning. No black boxes — every decision has an audit trail your team can trust.</p>
+          </div>
+        </div>
+        <div class="pillar-item" data-reveal data-delay="80">
+          <div class="pillar-icon">🤝</div>
+          <div class="pillar-content">
+            <h4>Human-First Design</h4>
+            <p>AI should augment human capability, not bypass it. Every product we ship keeps the human in the loop by design.</p>
+          </div>
+        </div>
+        <div class="pillar-item" data-reveal data-delay="160">
+          <div class="pillar-icon">🌍</div>
+          <div class="pillar-content">
+            <h4>Responsible Scale</h4>
+            <p>We grow deliberately — measuring impact on communities, privacy, and the environment before optimizing for users.</p>
+          </div>
+        </div>
+        <div class="pillar-item" data-reveal data-delay="240">
+          <div class="pillar-icon">🔒</div>
+          <div class="pillar-content">
+            <h4>Privacy by Architecture</h4>
+            <p>Data minimization isn't a policy checkbox. It's baked into every system we architect from day one.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Neural diagram visual -->
+    <div class="neural-diagram" aria-hidden="true">
+      <div class="nd-node nai"><span>Neuranai</span></div>
+      <div class="nd-node nio"><span>Neuranio</span></div>
+      <div class="nd-center">
+        <span>Neura<br/>nima</span>
+      </div>
+      <div class="nd-node nd-sm1"></div>
+      <div class="nd-node nd-sm2"></div>
+      <div class="nd-node nd-sm3"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ────────────────────────────────────────────────────── -->
+<section class="cta-section" id="contact">
+  <div class="cta-glow"></div>
+  <div class="cta-inner">
+    <div class="section-label">Early Access</div>
+    <h2 class="cta-title">
+      Be first in the<br />
+      <span class="gradient-text">neural frontier.</span>
+    </h2>
+    <p class="cta-desc">
+      Join thousands of founders, engineers, and creators on our early
+      access waitlist. Get exclusive previews of Neuranai and Neuranio
+      before public launch.
+    </p>
+    <form class="cta-form" onsubmit="return false;">
+      <input class="cta-input" type="email" placeholder="your@email.com" required />
+      <button class="btn-primary" type="submit">
+        Join Waitlist
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2 7.5h11M9 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo" style="text-decoration:none">
+          <svg width="30" height="30" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="17" fill="url(#foot-grad)"/>
+            <circle cx="18" cy="11" r="3" fill="white" fill-opacity="0.9"/>
+            <circle cx="11" cy="23" r="3" fill="white" fill-opacity="0.9"/>
+            <circle cx="25" cy="23" r="3" fill="white" fill-opacity="0.9"/>
+            <line x1="18" y1="11" x2="11" y2="23" stroke="white" stroke-opacity="0.5" stroke-width="1.5"/>
+            <line x1="18" y1="11" x2="25" y2="23" stroke="white" stroke-opacity="0.5" stroke-width="1.5"/>
+            <line x1="11" y1="23" x2="25" y2="23" stroke="white" stroke-opacity="0.5" stroke-width="1.5"/>
+            <defs>
+              <linearGradient id="foot-grad" x1="0" y1="0" x2="36" y2="36">
+                <stop stop-color="#7c3aed"/>
+                <stop offset="1" stop-color="#5b21b6"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="nav-logo-text">Neuranima</span>
+        </a>
+        <p>Intelligence with soul. The parent company behind Neuranai and Neuranio — building AI that thinks, creates, and cares.</p>
+      </div>
+
+      <div class="footer-col">
+        <h5>Ecosystem</h5>
+        <ul>
+          <li><a href="index.html">Neuranima</a></li>
+          <li><a href="neuranai.html">Neuranai</a></li>
+          <li><a href="neuranio.html">Neuranio</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#vision">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+          <li><a href="#">AI Ethics Charter</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2024 Neuranima Corp. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="neuranai.html">Neuranai</a>
+        <a href="neuranio.html">Neuranio</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="neural.js"></script>
+</body>
+</html>

@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neuranio — Intelligence in Motion</title>
+  <meta name="description" content="Neuranio is the creative AI platform for builders and creators. Generative tools, real-time intelligence APIs, and a no-code studio to bring ideas to life." />
+  <meta property="og:title" content="Neuranio — Intelligence in Motion" />
+  <meta property="og:description" content="The creative AI platform for builders: generative studio, real-time APIs, and no-code tools." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2310b981'/><path d='M16 6 C10 6 6 10 6 16 C6 22 10 26 16 26 C22 26 26 22 26 16' stroke='white' stroke-width='2.5' stroke-linecap='round' fill='none'/><path d='M20 12 L26 16 L20 20' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/></svg>" />
+
+  <style>
+    /* Neuranio-specific styles */
+    .nio-orbit {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px dashed rgba(16,185,129,0.25);
+      animation: orbitSpin linear infinite;
+    }
+    .nio-orbit:nth-child(1) { width:200px;height:200px; animation-duration:18s; }
+    .nio-orbit:nth-child(2) { width:320px;height:320px; animation-duration:30s; animation-direction:reverse; border-color:rgba(245,158,11,0.2); }
+    .nio-orbit:nth-child(3) { width:440px;height:440px; animation-duration:45s; border-color:rgba(16,185,129,0.12); }
+    @keyframes orbitSpin { from{transform:rotate(0deg);} to{transform:rotate(360deg);} }
+
+    .nio-planet {
+      position:absolute;
+      border-radius:50%;
+      top:50%;left:50%;
+      transform:translate(-50%,-50%);
+    }
+    .orbit-wrapper {
+      position:relative; width:200px; height:200px;
+      display:flex;align-items:center;justify-content:center;
+    }
+
+    /* Tool showcase */
+    .tool-showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 3rem;
+    }
+
+    .tool-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: rgba(16,185,129,0.08);
+      border: 1px solid rgba(16,185,129,0.2);
+      border-radius: 999px;
+      padding: 0.65rem 1.25rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.75);
+      transition: all 0.3s ease;
+      cursor: default;
+    }
+    .tool-pill:hover {
+      background: rgba(16,185,129,0.15);
+      border-color: rgba(16,185,129,0.4);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+    .tool-pill-icon {
+      font-size: 1.1rem;
+    }
+
+    /* Pricing cards */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-top: 4rem;
+    }
+    .pricing-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    .pricing-card.featured {
+      background: rgba(16,185,129,0.08);
+      border-color: rgba(16,185,129,0.3);
+      position: relative;
+    }
+    .pricing-card.featured::before {
+      content: 'Most Popular';
+      position: absolute;
+      top: -12px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(135deg, #10b981, #f59e0b);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 0.25rem 0.9rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .pricing-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(16,185,129,0.35);
+    }
+    .price-tier {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #6ee7b7;
+      margin-bottom: 0.75rem;
+    }
+    .price-amount {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+    .price-period {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 1.5rem;
+    }
+    .price-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 2rem;
+      text-align: left;
+    }
+    .price-features li {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.6);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .price-features li::before {
+      content: '✓';
+      color: #10b981;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .price-btn {
+      display: block;
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    .price-btn-outline {
+      border: 1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.7);
+      background: transparent;
+    }
+    .price-btn-outline:hover {
+      border-color: rgba(16,185,129,0.4);
+      color: #fff;
+    }
+    .price-btn-filled {
+      background: linear-gradient(135deg, #10b981, #f59e0b);
+      color: #fff;
+      box-shadow: 0 0 20px rgba(16,185,129,0.35);
+    }
+    .price-btn-filled:hover {
+      box-shadow: 0 0 35px rgba(16,185,129,0.5);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body class="neuranio">
+
+<canvas id="neural-canvas"></canvas>
+
+<!-- ── NAVBAR ──────────────────────────────────────────────── -->
+<nav class="navbar">
+  <a href="neuranio.html" class="nav-logo">
+    <svg class="nav-logo-mark" viewBox="0 0 36 36" fill="none">
+      <rect width="36" height="36" rx="8" fill="url(#nio-logo-g)"/>
+      <path d="M18 8C12.477 8 8 12.477 8 18C8 23.523 12.477 28 18 28C23.523 28 28 23.523 28 18" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M22 14L28 18L22 22" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <defs>
+        <linearGradient id="nio-logo-g" x1="0" y1="0" x2="36" y2="36">
+          <stop stop-color="#10b981"/>
+          <stop offset="1" stop-color="#f59e0b"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <span class="nav-logo-text" style="background:linear-gradient(135deg,#6ee7b7,#fcd34d);-webkit-background-clip:text;background-clip:text;">Neuranio</span>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#studio">Studio</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="index.html" class="nav-ecosystem">
+      <span class="dot" style="background:#7c3aed"></span> Neuranima
+    </a></li>
+    <li><a href="neuranai.html" class="nav-ecosystem">
+      <span class="dot" style="background:#06b6d4"></span> Neuranai
+    </a></li>
+    <li><a href="#pricing" class="nav-cta">Start Free</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ──────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-badge">
+    <span class="pulse" style="background:#10b981"></span>
+    A Neuranima Company · Creative Platform
+  </div>
+
+  <h1 class="hero-title">
+    Intelligence<br />
+    in <span class="gradient-text">Motion</span>
+  </h1>
+
+  <p class="hero-subtitle">
+    Neuranio is where creators, builders, and visionaries transform ideas into
+    intelligent experiences. Generative AI tools, real-time APIs, and a no-code
+    studio — all in one creative platform.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#studio" class="btn-primary">
+      Open Studio
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a href="#tools" class="btn-secondary">Explore Tools</a>
+  </div>
+
+  <!-- Tool Pills Preview -->
+  <div class="tool-showcase" data-reveal style="max-width:700px;margin-top:3rem">
+    <div class="tool-pill"><span class="tool-pill-icon">🎨</span> Image Generator</div>
+    <div class="tool-pill"><span class="tool-pill-icon">✍️</span> Content Writer</div>
+    <div class="tool-pill"><span class="tool-pill-icon">🎵</span> Audio Synthesis</div>
+    <div class="tool-pill"><span class="tool-pill-icon">🎬</span> Video Intelligence</div>
+    <div class="tool-pill"><span class="tool-pill-icon">🤖</span> AI Agents</div>
+    <div class="tool-pill"><span class="tool-pill-icon">🔌</span> Live API</div>
+  </div>
+
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="scroll-mouse"></div>
+  </div>
+</section>
+
+<!-- ── STATS ──────────────────────────────────────────────────── -->
+<div class="stats">
+  <div class="stats-inner">
+    <div>
+      <div class="stat-number" data-target="30" data-suffix="+ Tools">0</div>
+      <div class="stat-label">Creative Tools</div>
+    </div>
+    <div>
+      <div class="stat-number" data-target="10" data-suffix="x Faster">0</div>
+      <div class="stat-label">vs Manual Workflows</div>
+    </div>
+    <div>
+      <div class="stat-number" data-target="4" data-suffix=" Modalities">0</div>
+      <div class="stat-label">Text, Image, Audio, Video</div>
+    </div>
+    <div>
+      <div class="stat-number" data-target="0" data-suffix=" Code Required">0</div>
+      <div class="stat-label">No-Code Studio</div>
+    </div>
+  </div>
+</div>
+
+<!-- ── STUDIO / TOOLS ─────────────────────────────────────────── -->
+<section class="ecosystem" id="studio">
+  <div class="ecosystem-header" data-reveal>
+    <div class="section-label">The Studio</div>
+    <h2 class="section-title">Create anything.<br />Publish everywhere.</h2>
+    <p class="section-desc">
+      Neuranio Studio is a browser-based creative environment powered by AI.
+      No installs. No complex pipelines. Just ideas meeting intelligence.
+    </p>
+  </div>
+
+  <div class="features-grid" id="tools">
+    <div class="feature-card" data-reveal data-delay="0">
+      <div class="feature-icon">🎨</div>
+      <h3>Generative Image Studio</h3>
+      <p>Create stunning visuals from text prompts, reference images, or sketches. Style transfer, inpainting, upscaling, and brand-consistent generation built in.</p>
+    </div>
+    <div class="feature-card" data-reveal data-delay="60">
+      <div class="feature-icon">✍️</div>
+      <h3>AI Content Engine</h3>
+      <p>Long-form articles, social copy, product descriptions, scripts — generated with your brand voice, tone, and style guides baked in. Not generic. Yours.</p>
+    </div>
+    <div class="feature-card" data-reveal data-delay="120">
+      <div class="feature-icon">🎵</div>
+      <h3>Audio &amp; Voice Synthesis</h3>
+      <p>Clone voices, generate soundscapes, create music, and produce voiceovers. Real-time audio manipulation and multi-language synthesis included.</p>
+    </div>
+    <div class="feature-card" data-reveal data-delay="180">
+      <div class="feature-icon">🎬</div>
+      <h3>Video Intelligence</h3>
+      <p>Auto-edit footage, generate short-form video from scripts, add intelligent captions, scene analysis, and real-time video enhancement at scale.</p>
+    </div>
+    <div class="feature-card" data-reveal data-delay="240">
+      <div class="feature-icon">🤖</div>
+      <h3>AI Agent Builder</h3>
+      <p>Build autonomous agents with a visual drag-and-drop interface. Chain Neuranai APIs with your own data sources to create powerful custom workflows.</p>
+    </div>
+    <div class="feature-card" data-reveal data-delay="300">
+      <div class="feature-icon">🛒</div>
+      <h3>Creator Marketplace</h3>
+      <p>Publish your AI-powered templates, agents, and tools. Earn revenue when others use your creations. A thriving economy for AI-native creators.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ───────────────────────────────────────────── -->
+<section class="how-it-works">
+  <div style="text-align:center;margin-bottom:1rem" data-reveal>
+    <div class="section-label" style="justify-content:center">Workflow</div>
+    <h2 class="section-title">From idea to output<br />in four steps.</h2>
+  </div>
+
+  <div class="steps">
+    <div class="step" data-reveal data-delay="0">
+      <div class="step-number">01</div>
+      <h3>Start with a prompt</h3>
+      <p>Describe what you want in plain language. Or pick a template from our library of 500+ community-built starting points.</p>
+    </div>
+    <div class="step" data-reveal data-delay="100">
+      <div class="step-number">02</div>
+      <h3>Customize your flow</h3>
+      <p>Use the visual editor to chain tools, add your brand assets, connect your data sources, and tune the AI behavior.</p>
+    </div>
+    <div class="step" data-reveal data-delay="200">
+      <div class="step-number">03</div>
+      <h3>Generate &amp; iterate</h3>
+      <p>See results in real-time. Refine, version, compare variants, and collaborate with your team — all in the browser.</p>
+    </div>
+    <div class="step" data-reveal data-delay="300">
+      <div class="step-number">04</div>
+      <h3>Publish or export</h3>
+      <p>Share a public link, export to your CMS, download assets, or push to your stack via webhook. One-click publishing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRICING ────────────────────────────────────────────────── -->
+<section class="ecosystem" id="pricing" style="padding-bottom:8rem">
+  <div class="ecosystem-header" data-reveal>
+    <div class="section-label">Pricing</div>
+    <h2 class="section-title">Create freely.<br />Scale on your terms.</h2>
+    <p class="section-desc">
+      Start for free, pay as you grow. No hidden fees, no locked features —
+      just the tools you need at the scale you choose.
+    </p>
+  </div>
+
+  <div class="pricing-grid">
+    <div class="pricing-card" data-reveal data-delay="0">
+      <div class="price-tier">Starter</div>
+      <div class="price-amount">$0</div>
+      <div class="price-period">Forever free</div>
+      <ul class="price-features">
+        <li>50 AI generations / month</li>
+        <li>Access to 10 core tools</li>
+        <li>1GB asset storage</li>
+        <li>Community templates</li>
+        <li>Public projects only</li>
+      </ul>
+      <a href="#" class="price-btn price-btn-outline">Get Started Free</a>
+    </div>
+
+    <div class="pricing-card featured" data-reveal data-delay="100">
+      <div class="price-tier">Creator</div>
+      <div class="price-amount" style="background:linear-gradient(135deg,#6ee7b7,#fcd34d);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">$29</div>
+      <div class="price-period">per month</div>
+      <ul class="price-features">
+        <li>1,000 AI generations / month</li>
+        <li>All 30+ creative tools</li>
+        <li>50GB asset storage</li>
+        <li>Private projects</li>
+        <li>Brand voice profiles</li>
+        <li>API access (1k calls/mo)</li>
+      </ul>
+      <a href="#" class="price-btn price-btn-filled">Start Creating</a>
+    </div>
+
+    <div class="pricing-card" data-reveal data-delay="200">
+      <div class="price-tier">Studio</div>
+      <div class="price-amount">$99</div>
+      <div class="price-period">per month</div>
+      <ul class="price-features">
+        <li>Unlimited generations</li>
+        <li>All tools + early features</li>
+        <li>500GB asset storage</li>
+        <li>Team collaboration (5 seats)</li>
+        <li>Priority rendering queue</li>
+        <li>API access (50k calls/mo)</li>
+        <li>Marketplace publishing</li>
+      </ul>
+      <a href="#" class="price-btn price-btn-outline">Go Studio</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── CTA ────────────────────────────────────────────────────── -->
+<section class="cta-section">
+  <div class="cta-glow"></div>
+  <div class="cta-inner">
+    <div class="section-label">Ready to create?</div>
+    <h2 class="cta-title">
+      Your next idea is<br />
+      <span class="gradient-text">waiting to move.</span>
+    </h2>
+    <p class="cta-desc">
+      Join the Neuranio community. Get early access to new tools,
+      priority support, and a founding member badge in the marketplace.
+    </p>
+    <form class="cta-form" onsubmit="return false;">
+      <input class="cta-input" type="email" placeholder="your@email.com" required />
+      <button class="btn-primary" type="submit">
+        Get Early Access
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M2 7.5h11M9 3.5l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="neuranio.html" class="nav-logo" style="text-decoration:none">
+          <svg width="30" height="30" viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="8" fill="url(#nio-foot-g)"/>
+            <path d="M18 8C12.477 8 8 12.477 8 18C8 23.523 12.477 28 18 28C23.523 28 28 23.523 28 18" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M22 14L28 18L22 22" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="nio-foot-g" x1="0" y1="0" x2="36" y2="36">
+                <stop stop-color="#10b981"/>
+                <stop offset="1" stop-color="#f59e0b"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="nav-logo-text" style="background:linear-gradient(135deg,#6ee7b7,#fcd34d);-webkit-background-clip:text;background-clip:text;">Neuranio</span>
+        </a>
+        <p>Intelligence in motion. The creative AI platform for builders and visionaries. A proud member of the Neuranima ecosystem.</p>
+      </div>
+
+      <div class="footer-col">
+        <h5>Studio</h5>
+        <ul>
+          <li><a href="#">Image Studio</a></li>
+          <li><a href="#">Content Engine</a></li>
+          <li><a href="#">Audio Synthesis</a></li>
+          <li><a href="#">Agent Builder</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Creators</h5>
+        <ul>
+          <li><a href="#">Marketplace</a></li>
+          <li><a href="#">Templates</a></li>
+          <li><a href="#">Community</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Ecosystem</h5>
+        <ul>
+          <li><a href="index.html">Neuranima</a></li>
+          <li><a href="neuranai.html">Neuranai</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2024 Neuranio · A Neuranima Company. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="index.html">Neuranima</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="neural.js"></script>
+</body>
+</html>
